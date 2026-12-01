@@ -25,7 +25,7 @@ const recommendedTools = computed(() => {
 </script>
 
 <template>
-  <section class="mt-5">
+  <section class="mt-5 border-top pt-4 b">
     <!-- Alat terkait -->
     <template v-if="recommendedTools.length">
       <div class="section-header align-items-center mb-3">
@@ -57,18 +57,14 @@ const recommendedTools = computed(() => {
 
             <h3 class="card-title">{{ tool.title }}</h3>
             <p class="card-text flex-grow-1">{{ tool.description }}</p>
-
-            <span class="btn btn-modern align-self-start">
-              Buka alat
-              <i class="fas fa-arrow-right fa-xs"></i>
-            </span>
+            <i class="fas fa-arrow-up-right-from-square category-card-arrow"></i>
           </RouterLink>
         </div>
       </div>
     </template>
 
     <!-- Kategori lain -->
-    <div class="section-header mb-3">
+    <div class="section-header mb-3 border-top pt-4">
       <h2 class="h5 fw-bold mb-0">Pilih kategori lain</h2>
     </div>
 

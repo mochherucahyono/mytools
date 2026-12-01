@@ -1,17 +1,18 @@
 <script setup>
-import { ref, reactive } from 'vue'
+import { reactive } from 'vue'
 import { useAlert } from '../composables/useAlert'
 
 const { showAlert } = useAlert()
 
+// Nomor WhatsApp tujuan: format internasional tanpa tanda + atau spasi
+const WHATSAPP_NUMBER = '6283833537310'
+const WHATSAPP_DISPLAY = '+62 838-3353-7310'
+const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}`
+
 const form = reactive({
   nama: '',
-  email: '',
   pesan: ''
 })
-
-const showSuccessMessage = ref(false)
-let successTimer = null
 
 const contactItems = [
   {
@@ -19,38 +20,32 @@ const contactItems = [
     text: 'Bendiljati Kulon, Sumbergempol, Tulungagung, Jawa Timur'
   },
   {
-    icon: 'fas fa-phone',
-    text: '+62 812-3456-7890'
-  },
-  {
-    icon: 'fas fa-envelope',
-    text: 'mytools@gmail.com'
+    icon: 'fab fa-whatsapp',
+    text: WHATSAPP_DISPLAY,
+    href: whatsappLink
   }
 ]
 
-function submitContactForm() {
+function sendViaWhatsApp() {
   const nama = form.nama.trim()
-  const email = form.email.trim()
   const pesan = form.pesan.trim()
 
-  if (!nama || !email || !pesan) {
+  if (!nama || !pesan) {
     showAlert(
       'Form Belum Lengkap',
-      'Mohon lengkapi nama, email, dan pesan sebelum mengirim.',
+      'Mohon lengkapi nama dan pesan sebelum mengirim.',
       'warning'
     )
     return
   }
 
-  form.nama = ''
-  form.email = ''
-  form.pesan = ''
+  const text = `Halo MyTools, saya ${nama}.\n\n${pesan}`
+  const url = `${whatsappLink}?text=${encodeURIComponent(text)}`
 
-  showSuccessMessage.value = true
-  if (successTimer) clearTimeout(successTimer)
-  successTimer = setTimeout(() => {
-    showSuccessMessage.value = false
-  }, 4000)
+  window.open(url, '_blank', 'noopener,noreferrer')
+
+  form.nama = ''
+  form.pesan = ''
 }
 </script>
 
@@ -60,11 +55,12 @@ function submitContactForm() {
     <header class="hero-section text-center pb-4">
       <div class="container">
         <div class="badge-pill-soft">
-          <i class="fas fa-envelope"></i> Hubungi Kami
+          <i class="fab fa-whatsapp"></i> Via WhatsApp
         </div>
         <h1 class="display-5 hero-title">Kontak Kami</h1>
         <p class="hero-subtitle">
-          Punya pertanyaan, saran fitur, atau menemukan kendala saat menggunakan alat? Silakan kirim pesan melalui formulir di bawah ini.
+          Punya pertanyaan, saran fitur, atau menemukan kendala saat menggunakan alat?
+          Tulis pesan di bawah ini dan kirim langsung melalui WhatsApp.
         </p>
       </div>
     </header>
@@ -75,7 +71,7 @@ function submitContactForm() {
         <div class="row justify-content-center g-4">
           <div class="col-lg-6">
             <div class="content-card p-4 p-md-5">
-              <form @submit.prevent="submitContactForm">
+              <form @submit.prevent="sendViaWhatsApp">
                 <div class="mb-3">
                   <label for="nama" class="form-label">Nama</label>
                   <input
@@ -84,17 +80,7 @@ function submitContactForm() {
                     type="text"
                     class="form-control"
                     placeholder="Nama Anda"
-                    required
-                  />
-                </div>
-                <div class="mb-3">
-                  <label for="email" class="form-label">Email</label>
-                  <input
-                    id="email"
-                    v-model="form.email"
-                    type="email"
-                    class="form-control"
-                    placeholder="email@contoh.com"
+                    autocomplete="name"
                     required
                   />
                 </div>
@@ -109,22 +95,18 @@ function submitContactForm() {
                     required
                   ></textarea>
                 </div>
-                <div
-                  v-if="showSuccessMessage"
-                  class="alert alert-success rounded-3"
-                  role="alert"
-                >
-                  <i class="fas fa-check-circle me-1"></i> Pesan Anda telah terkirim!
-                </div>
                 <button type="submit" class="btn btn-modern">
-                  <i class="fas fa-paper-plane"></i> Kirim Pesan
+                  <i class="fab fa-whatsapp"></i> Kirim via WhatsApp
                 </button>
+                <p class="small text-muted mt-3 mb-0">
+                  Anda akan diarahkan ke WhatsApp dengan pesan yang sudah terisi.
+                </p>
               </form>
             </div>
           </div>
 
           <div class="col-lg-4">
-            <div class="contact-info-box h-100 d-flex flex-column justify-content-center gap-3">
+            <div class="contact-info-box h-100 d-flex flex-column gap-3">
               <h2 class="h6 fw-bold mb-1">Informasi Kontak</h2>
               <div
                 v-for="info in contactItems"
@@ -132,7 +114,16 @@ function submitContactForm() {
                 class="contact-info-item"
               >
                 <i :class="info.icon"></i>
-                <span>{{ info.text }}</span>
+                <a
+                  v-if="info.href"
+                  :href="info.href"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-accent"
+                >
+                  {{ info.text }}
+                </a>
+                <span v-else>{{ info.text }}</span>
               </div>
             </div>
           </div>

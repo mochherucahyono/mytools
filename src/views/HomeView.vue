@@ -139,10 +139,11 @@ function scrollToTools() {
         </div>
 
         <div class="row g-3">
-          <div
+          <RouterLink
             v-for="tool in featuredTools"
             :key="tool.to"
-            class="col-6 col-lg-3"
+            :to="tool.to"
+            class="col-6 col-lg-3 text-decoration-none"
           >
             <article class="tool-card tool-card-compact h-100 d-flex flex-column">
               <div class="tool-icon">
@@ -151,13 +152,9 @@ function scrollToTools() {
               <span class="tool-card-tag">{{ tool.category }}</span>
               <h3 class="card-title">{{ tool.title }}</h3>
               <p class="card-text flex-grow-1">{{ tool.description }}</p>
-              <div>
-                <RouterLink :to="tool.to" class="btn btn-modern stretched-link">
-                  Buka alat <i class="fas fa-arrow-right fa-xs"></i>
-                </RouterLink>
-              </div>
+              <i class="fas fa-arrow-up-right-from-square category-card-arrow"></i>
             </article>
-          </div>
+          </RouterLink>
         </div>
       </div>
     </section>

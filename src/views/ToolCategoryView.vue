@@ -26,10 +26,11 @@ const category = computed(() =>
         </div>
 
         <div class="row g-3">
-          <div
+          <RouterLink
             v-for="tool in category.items"
             :key="tool.to"
-            class="col-6 col-md-4 col-lg-3"
+            :to="tool.to"
+            class="col-6 col-md-4 col-lg-3 text-decoration-none"
           >
             <div class="tool-card tool-card-compact h-100 d-flex flex-column text-start">
               <div class="tool-icon">
@@ -40,15 +41,9 @@ const category = computed(() =>
               <p class="card-text flex-grow-1">
                 {{ tool.description }}
               </p>
-
-              <div>
-                <RouterLink :to="tool.to" class="btn btn-modern">
-                  Buka alat
-                  <i class="fas fa-arrow-right fa-xs ms-1"></i>
-                </RouterLink>
-              </div>
+              <i class="fas fa-arrow-up-right-from-square category-card-arrow"></i>
             </div>
-          </div>
+          </RouterLink>
         </div>
       </template>
 

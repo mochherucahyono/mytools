@@ -161,13 +161,3 @@ onUnmounted(() => {
     </div>
   </nav>
 </template>
-
-<style scoped>
-@media (min-width: 992px) {
-  .navbar-expand-lg .navbar-collapse {
-    display: flex !important;
-    height: auto !important;
-    opacity: 1 !important;
-  }
-}
-</style>

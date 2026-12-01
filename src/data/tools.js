@@ -1,6 +1,6 @@
 export const toolCategories = [{
         id: 'math-finance',
-        title: 'Matematika & keuangan',
+        title: 'Perhitungan',
         icon: 'fas fa-calculator',
         items: [{
                 title: 'Kalkulator matematika',
