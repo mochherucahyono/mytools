@@ -126,7 +126,7 @@ function scrollToTools() {
     </header>
 
     <!-- Alat unggulan -->
-    <section id="tools" class="py-5">
+    <section id="tools" class="py-5 border-top">
       <div class="container">
         <div class="section-header">
           <div>
