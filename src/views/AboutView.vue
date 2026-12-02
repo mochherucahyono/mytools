@@ -54,11 +54,10 @@ const paragraphs = [
 
               <router-link to="/#tools" class="d-block text-decoration-none text-reset">
                 <div
-                  class="p-3 rounded-3 text-center"
-                  style="background-color: #f8fafc; border: 1px solid #e2e8f0;"
+                  class="p-3 rounded-3 text-center border border-accent-subtle"
                 >
                   <p class="mb-0 fw-semibold">
-                    Mulai gunakan <span style="color: var(--accent-hover);">MyTools</span> dan sederhanakan aktivitas harian Anda!
+                    Mulai gunakan <span style="color: var(--accent-color);">MyTools</span> dan sederhanakan aktivitas harian Anda!
                   </p>
                 </div>
               </router-link>

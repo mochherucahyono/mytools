@@ -209,19 +209,19 @@ function resetLoanForm() {
                     </div>
                   </div>
 
-                  <div class="p-3 rounded-3 bg-white border">
+                  <div class="p-3 rounded-3 border">
                     <div class="d-flex justify-content-between small text-muted mb-2">
                       <span>Pokok Pinjaman</span>
-                      <strong class="text-dark">{{ result.principalText }}</strong>
+                      <strong>{{ result.principalText }}</strong>
                     </div>
                     <div class="d-flex justify-content-between small text-muted mb-2">
                       <span>Total Bunga</span>
-                      <strong class="text-dark">{{ result.interestText }}</strong>
+                      <strong>{{ result.interestText }}</strong>
                     </div>
                     <hr class="my-2" style="border-color: var(--border-color);" />
                     <div class="d-flex justify-content-between small">
-                      <span class="fw-semibold text-dark">Total Pembayaran</span>
-                      <strong class="text-dark">{{ result.totalPaymentText }}</strong>
+                      <span class="fw-semibold">Total Pembayaran</span>
+                      <strong>{{ result.totalPaymentText }}</strong>
                     </div>
                   </div>
 

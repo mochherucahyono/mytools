@@ -330,8 +330,8 @@ onUnmounted(() => {
                       class="d-none"
                       @change="handleFileChange"
                     />
-                    <i class="fas fa-cloud-arrow-up fa-2x mb-2 text-success opacity-75"></i>
-                    <div class="fw-semibold small text-dark mb-1">
+                    <i class="fas fa-cloud-arrow-up fa-2x mb-2 opacity-75" style="color: var(--accent-color)"></i>
+                    <div class="fw-semibold small mb-1">
                       {{ originalFile ? originalFile.name : 'Klik untuk memilih atau seret gambar ke sini' }}
                     </div>
                     <div class="text-muted" style="font-size: 0.78rem;">
@@ -491,18 +491,18 @@ onUnmounted(() => {
                   <!-- Ringkasan Ukuran -->
                   <div v-if="compressionSummary" class="row g-2 text-center mb-3">
                     <div class="col-6">
-                      <div class="p-2 rounded-3 bg-white border h-100">
+                      <div class="p-2 rounded-3 border h-100">
                         <div class="text-muted" style="font-size: 0.74rem;">Ukuran Awal</div>
-                        <div class="fw-bold text-dark small">{{ compressionSummary.originalSizeText }}</div>
+                        <div class="fw-bold small">{{ compressionSummary.originalSizeText }}</div>
                         <div class="text-muted" style="font-size: 0.72rem;">
                           {{ originalDimensions.width }} × {{ originalDimensions.height }} px
                         </div>
                       </div>
                     </div>
                     <div class="col-6">
-                      <div class="p-2 rounded-3 bg-white border border-success h-100">
-                        <div class="text-success fw-semibold" style="font-size: 0.74rem;">Ukuran Hasil</div>
-                        <div class="fw-bold text-dark small">{{ compressionSummary.compressedSizeText }}</div>
+                      <div class="p-2 rounded-3 border border-primary h-100"">
+                        <div class="fw-semibold" style="font-size: 0.74rem; color: var(--accent-color)">Ukuran Hasil</div>
+                        <div class="fw-bold small" style="color: var(--accent-color)">{{ compressionSummary.compressedSizeText }}</div>
                         <div class="text-muted" style="font-size: 0.72rem;">
                           {{ outputDimensions.width }} × {{ outputDimensions.height }} px
                         </div>
@@ -520,7 +520,7 @@ onUnmounted(() => {
                     </span>
                     <span
                       v-else
-                      class="badge bg-warning-subtle text-dark border border-warning-subtle px-3 py-2"
+                      class="badge d-inline-block w-100 text-wrap lh-sm bg-warning-subtle text-warning border border-warning-subtle px-3 py-2"
                     >
                       Ukuran bertambah {{ compressionSummary.percentText }} — coba turunkan kualitas atau pilih WebP
                     </span>

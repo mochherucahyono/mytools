@@ -199,14 +199,14 @@ function resetDiscountForm() {
                 <hr class="my-2" style="border-color: var(--border-color);" />
                 <div class="d-flex justify-content-between align-items-center small mb-1">
                   <span class="text-muted">Total Hemat</span>
-                  <span class="fw-semibold text-dark">{{ result.totalSaved }}</span>
+                  <span class="fw-semibold">{{ result.totalSaved }}</span>
                 </div>
                 <div
                   v-if="result.hasTax"
                   class="d-flex justify-content-between align-items-center small"
                 >
                   <span class="text-muted">Nilai Pajak</span>
-                  <span class="fw-semibold text-dark">{{ result.taxAmount }}</span>
+                  <span class="fw-semibold">{{ result.taxAmount }}</span>
                 </div>
               </div>
             </form>

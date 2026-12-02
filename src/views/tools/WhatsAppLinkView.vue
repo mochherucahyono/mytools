@@ -167,7 +167,7 @@ function resetWhatsAppForm() {
               <div class="mb-2" style="color: var(--accent-color, #10b981);">
                 <i class="fab fa-whatsapp fa-2x"></i>
               </div>
-              <div class="fw-semibold text-dark mb-1">Tautan Belum Dibuat</div>
+              <div class="fw-semibold mb-1">Tautan Belum Dibuat</div>
               <p class="small mb-0">
                 Masukkan nomor WhatsApp di samping lalu klik <strong>Buat Tautan</strong> untuk menghasilkan link <code>wa.me</code> yang siap dibagikan.
               </p>
@@ -182,7 +182,7 @@ function resetWhatsAppForm() {
                     id="waGeneratedUrl"
                     :value="result.url"
                     type="text"
-                    class="form-control bg-white"
+                    class="form-control"
                     readonly
                   />
                   <button
@@ -201,14 +201,14 @@ function resetWhatsAppForm() {
                 </div>
               </div>
 
-              <div class="p-3 rounded-3 bg-white border mb-3">
+              <div class="p-3 rounded-3 border mb-3">
                 <div class="small fw-semibold mb-2">Ringkasan Tautan</div>
                 <div class="d-flex justify-content-between small text-muted mb-1">
                   <span>Nomor Terformat</span>
-                  <strong class="text-dark">{{ result.formattedNumber }}</strong>
+                  <strong>{{ result.formattedNumber }}</strong>
                 </div>
                 <div class="small text-muted mb-1">Isi Pesan:</div>
-                <div class="small text-dark p-2 rounded bg-light">{{ result.messagePreview }}</div>
+                <div class="small p-2 rounded border">{{ result.messagePreview }}</div>
               </div>
 
               <div class="d-grid">

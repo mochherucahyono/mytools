@@ -265,8 +265,8 @@ onUnmounted(() => {
                       class="d-none"
                       @change="handleFileChange"
                     />
-                    <i class="fas fa-qrcode fa-2x mb-2 text-success opacity-75"></i>
-                    <div class="fw-semibold small text-dark mb-1">
+                    <i class="fas fa-qrcode fa-2x mb-2 opacity-75" style="color: var(--accent-color)"></i>
+                    <div class="fw-semibold small mb-1">
                       Klik untuk pilih gambar atau seret ke sini
                     </div>
                     <div class="text-muted" style="font-size: 0.78rem;">
@@ -340,7 +340,7 @@ onUnmounted(() => {
 
                 <div v-else class="result-panel w-100">
                   <div class="small text-muted mb-2">Hasil Terbaca</div>
-                  <div class="p-3 rounded-3 bg-white border mb-3 text-break" style="white-space: pre-wrap;">
+                  <div class="p-3 rounded-3 border mb-3 text-break" style="white-space: pre-wrap;">
                     {{ scanResult }}
                   </div>
 

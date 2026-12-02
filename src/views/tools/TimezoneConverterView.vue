@@ -311,7 +311,7 @@ onMounted(() => {
               <div class="mb-2" style="color: var(--accent-color, #10b981);">
                 <i class="fas fa-globe fa-2x"></i>
               </div>
-              <div class="fw-semibold text-dark mb-1">Hasil Konversi Belum Ditampilkan</div>
+              <div class="fw-semibold mb-1">Hasil Konversi Belum Ditampilkan</div>
               <p class="small mb-0">
                 Pilih zona waktu asal, tanggal, jam, dan zona tujuan lalu klik <strong>Konversi Waktu</strong>.
               </p>
@@ -321,29 +321,29 @@ onMounted(() => {
             <div v-else class="result-panel w-100">
               <div class="text-center pb-3 mb-3 border-bottom">
                 <div class="small text-muted mb-1">{{ result.targetLabel }}</div>
-                <div class="h3 fw-bold text-success mb-1">{{ result.convertedTime }}</div>
-                <div class="small text-dark fw-medium">{{ result.convertedDate }}</div>
+                <div class="h3 fw-bold mb-1" style="color: var(--accent-hover)"> {{ result.convertedTime }}</div>
+                <div class="small fw-medium">{{ result.convertedDate }}</div>
                 <div class="small text-muted mt-1">{{ result.diffNote }}</div>
               </div>
 
               <!-- Ringkasan Cepat Indonesia & Populer -->
-              <div class="p-3 rounded-3 bg-white border">
+              <div class="p-3 rounded-3 border">
                 <div class="small fw-semibold mb-2">Perbandingan Zona Waktu Sekitarnya</div>
                 <div class="d-flex justify-content-between small text-muted py-1 border-bottom">
                   <span>WIB (Jakarta)</span>
-                  <strong class="text-dark">{{ result.compare.wib }}</strong>
+                  <strong>{{ result.compare.wib }}</strong>
                 </div>
                 <div class="d-flex justify-content-between small text-muted py-1 border-bottom">
                   <span>WITA (Makassar / Bali)</span>
-                  <strong class="text-dark">{{ result.compare.wita }}</strong>
+                  <strong>{{ result.compare.wita }}</strong>
                 </div>
                 <div class="d-flex justify-content-between small text-muted py-1 border-bottom">
                   <span>WIT (Jayapura)</span>
-                  <strong class="text-dark">{{ result.compare.wit }}</strong>
+                  <strong>{{ result.compare.wit }}</strong>
                 </div>
                 <div class="d-flex justify-content-between small text-muted pt-1">
                   <span>UTC</span>
-                  <strong class="text-dark">{{ result.compare.utc }}</strong>
+                  <strong>{{ result.compare.utc }}</strong>
                 </div>
               </div>
             </div>

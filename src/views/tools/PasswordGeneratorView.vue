@@ -99,8 +99,8 @@ const strength = computed(() => {
   return {
     label: 'Kuat',
     width: '100%',
-    color: '#059669',
-    textColor: '#059669'
+    color: 'var(--accent-color, #10b981)',
+    textColor: 'var(--accent-color, #10b981)'
   }
 })
 

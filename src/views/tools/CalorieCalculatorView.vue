@@ -236,7 +236,7 @@ const femaleBtnClass = computed(() =>
                 <div v-else class="result-panel">
                   <div class="text-center pb-3 mb-3 border-bottom">
                     <div class="small text-muted mb-1">Kebutuhan Kalori Harian (TDEE)</div>
-                    <div class="h3 fw-bold text-success mb-1">{{ result.tdee }}</div>
+                    <div class="h3 fw-bold text-primary mb-1">{{ result.tdee }}</div>
                     <div class="small text-muted">
                       Metabolisme Basal (BMR): <strong>{{ result.bmr }}</strong>
                     </div>
@@ -244,43 +244,43 @@ const femaleBtnClass = computed(() =>
 
                   <div class="row g-2 text-center mb-3">
                     <div class="col-4">
-                      <div class="p-2 rounded-3 bg-white border h-100">
+                      <div class="p-2 rounded-3 border h-100">
                         <div class="small text-muted">Turun Berat</div>
-                        <div class="fw-bold text-dark">{{ result.cut }}</div>
+                        <div class="fw-bold">{{ result.cut }}</div>
                         <div class="text-muted" style="font-size: 0.72rem;">-500 kkal</div>
                       </div>
                     </div>
                     <div class="col-4">
-                      <div class="p-2 rounded-3 bg-white border border-success h-100">
-                        <div class="small text-success fw-semibold">Jaga Berat</div>
-                        <div class="fw-bold text-dark">{{ result.maintain }}</div>
+                      <div class="p-2 rounded-3 border border-primary h-100">
+                        <div class="small text-primary fw-semibold">Jaga Berat</div>
+                        <div class="fw-bold">{{ result.maintain }}</div>
                         <div class="text-muted" style="font-size: 0.72rem;">TDEE</div>
                       </div>
                     </div>
                     <div class="col-4">
-                      <div class="p-2 rounded-3 bg-white border h-100">
+                      <div class="p-2 rounded-3 border h-100">
                         <div class="small text-muted">Naik Berat</div>
-                        <div class="fw-bold text-dark">{{ result.bulk }}</div>
+                        <div class="fw-bold">{{ result.bulk }}</div>
                         <div class="text-muted" style="font-size: 0.72rem;">+300 kkal</div>
                       </div>
                     </div>
                   </div>
 
-                  <div class="p-3 rounded-3 bg-white border">
+                  <div class="p-3 rounded-3 border">
                     <div class="small fw-semibold mb-2">
                       Estimasi Makronutrien Harian (Pola Seimbang 50/20/30)
                     </div>
                     <div class="d-flex justify-content-between small text-muted mb-1">
                       <span>Karbohidrat (50%)</span>
-                      <strong class="text-dark">{{ result.carb }}</strong>
+                      <strong>{{ result.carb }}</strong>
                     </div>
                     <div class="d-flex justify-content-between small text-muted mb-1">
                       <span>Protein (20%)</span>
-                      <strong class="text-dark">{{ result.protein }}</strong>
+                      <strong>{{ result.protein }}</strong>
                     </div>
                     <div class="d-flex justify-content-between small text-muted">
                       <span>Lemak (30%)</span>
-                      <strong class="text-dark">{{ result.fat }}</strong>
+                      <strong>{{ result.fat }}</strong>
                     </div>
                   </div>
 

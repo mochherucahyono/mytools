@@ -166,7 +166,7 @@ function resetWaterForm() {
             <div v-else class="result-panel w-100">
               <div class="text-center pb-3 mb-3 border-bottom">
                 <div class="small text-muted mb-1">Target Kebutuhan Air Harian</div>
-                <div class="h3 fw-bold text-success mb-1">{{ result.literText }}</div>
+                <div class="h3 fw-bold text-primary mb-1">{{ result.literText }}</div>
                 <div class="small text-muted">
                   Setara dengan <strong>{{ result.mlText }}</strong>
                 </div>
@@ -174,36 +174,36 @@ function resetWaterForm() {
 
               <div class="row g-2 text-center mb-3">
                 <div class="col-6">
-                  <div class="p-3 rounded-3 bg-white border h-100">
+                  <div class="p-3 rounded-3 border h-100">
                     <div class="small text-muted mb-1">
-                      <i class="fas fa-mug-saucer me-1 text-success"></i> Gelas (250 ml)
+                      <i class="fas fa-mug-saucer me-1 text-primary"></i> Gelas (250 ml)
                     </div>
-                    <div class="h5 fw-bold text-dark mb-0">{{ result.glassText }}</div>
+                    <div class="h5 fw-bold mb-0">{{ result.glassText }}</div>
                   </div>
                 </div>
                 <div class="col-6">
-                  <div class="p-3 rounded-3 bg-white border h-100">
+                  <div class="p-3 rounded-3 border h-100">
                     <div class="small text-muted mb-1">
-                      <i class="fas fa-bottle-water me-1 text-success"></i> Botol (600 ml)
+                      <i class="fas fa-bottle-water me-1 text-primary"></i> Botol (600 ml)
                     </div>
-                    <div class="h5 fw-bold text-dark mb-0">{{ result.bottleText }}</div>
+                    <div class="h5 fw-bold mb-0">{{ result.bottleText }}</div>
                   </div>
                 </div>
               </div>
 
-              <div class="p-3 rounded-3 bg-white border">
+              <div class="p-3 rounded-3 border">
                 <div class="small fw-semibold mb-2">Rincian Kebutuhan Cairan</div>
                 <div class="d-flex justify-content-between small text-muted mb-1">
                   <span>Kebutuhan Dasar (33 ml × berat)</span>
-                  <strong class="text-dark">{{ result.baseText }}</strong>
+                  <strong>{{ result.baseText }}</strong>
                 </div>
                 <div class="d-flex justify-content-between small text-muted mb-1">
                   <span>Tambahan Aktivitas Fisik</span>
-                  <strong class="text-dark">{{ result.exerciseAddText }}</strong>
+                  <strong>{{ result.exerciseAddText }}</strong>
                 </div>
                 <div class="d-flex justify-content-between small text-muted">
                   <span>Penyesuaian Cuaca</span>
-                  <strong class="text-dark">{{ result.climateAddText }}</strong>
+                  <strong>{{ result.climateAddText }}</strong>
                 </div>
               </div>
 
