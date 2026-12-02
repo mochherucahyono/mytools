@@ -19,6 +19,18 @@ export const toolCategories = [{
                 description: 'Hitung cicilan pinjaman, bunga, dan total pembayaran dengan mudah.',
                 icon: 'fas fa-hand-holding-dollar',
                 to: '/tools/loan-calculator'
+            },
+            {
+                title: 'Kalkulator persen',
+                description: 'Hitung persentase dari suatu nilai dengan cepat dan mudah.',
+                icon: 'fas fa-percent',
+                to: '/tools/percentage-calculator'
+            },
+            {
+                title: 'Kalkulator PPN',
+                description: 'Hitung pajak penjualan (PPN) dengan cepat dan mudah.',
+                icon: 'fas fa-percentage',
+                to: '/tools/ppn'
             }
         ]
     },
@@ -43,6 +55,12 @@ export const toolCategories = [{
                 description: 'Hitung target minum harian dalam liter, gelas, atau botol.',
                 icon: 'fas fa-droplet',
                 to: '/tools/water-intake'
+            },
+            {
+                title: 'Kalkulator BMR & TDEE',
+                description: 'Hitung kebutuhan kalori harian (BMR & TDEE) serta makronutrien.',
+                icon: 'fas fa-fire',
+                to: '/tools/bmr-tdee'
             }
         ]
     },
