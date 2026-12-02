@@ -1,8 +1,56 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, watch, onBeforeUnmount } from 'vue'
 import { useAlert } from '../composables/useAlert'
 
 const { alertState, closeAlert } = useAlert()
+
+let scrollPosition = 0
+let previousBodyStyles = null
+
+function lockBackgroundScroll() {
+  const body = document.body
+  scrollPosition = window.scrollY
+
+  previousBodyStyles = {
+    position: body.style.position,
+    top: body.style.top,
+    left: body.style.left,
+    right: body.style.right,
+    width: body.style.width,
+    overflow: body.style.overflow
+  }
+
+  Object.assign(body.style, {
+    position: 'fixed',
+    top: `-${scrollPosition}px`,
+    left: '0',
+    right: '0',
+    width: '100%',
+    overflow: 'hidden'
+  })
+}
+
+function unlockBackgroundScroll() {
+  if (!previousBodyStyles) return
+
+  Object.assign(document.body.style, previousBodyStyles)
+  previousBodyStyles = null
+  window.scrollTo(0, scrollPosition)
+}
+
+watch(
+  () => alertState.show,
+  (isOpen) => {
+    if (isOpen) {
+      lockBackgroundScroll()
+    } else {
+      unlockBackgroundScroll()
+    }
+  },
+  { immediate: true }
+)
+
+onBeforeUnmount(unlockBackgroundScroll)
 
 const iconConfig = computed(() => {
   if (alertState.type === 'danger') {

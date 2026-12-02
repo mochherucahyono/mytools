@@ -1,12 +1,28 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
+import { useTheme } from '../../composables/useTheme'
 
 const route = useRoute()
 const isScrolled = ref(false)
 const isMenuOpen = ref(false)
+const { isDark, toggleTheme } = useTheme()
 
 const showBackBtn = computed(() => route.path.startsWith('/tools/'))
+
+// exact: true = hanya aktif jika path sama persis (wajib untuk "/" agar tidak aktif di semua halaman)
+const navLinks = [
+  { to: '/', label: 'Beranda', exact: true },
+  { to: '/tools', label: 'Alat' },
+  { to: '/about', label: 'Tentang' },
+  { to: '/service', label: 'Layanan' },
+  { to: '/contact', label: 'Kontak' }
+]
+
+function isActive(link) {
+  if (link.exact) return route.path === link.to
+  return route.path === link.to || route.path.startsWith(`${link.to}/`)
+}
 
 function handleScroll() {
   isScrolled.value = window.scrollY > 10
@@ -73,6 +89,23 @@ function onAfterLeave(el) {
   el.style.overflow = ''
   el.style.transition = ''
 }
+
+const collapseRef = ref(null)
+const togglerRef = ref(null)
+
+function handleOutsideClick(event) {
+  if (!isMenuOpen.value || window.innerWidth >= 992) return
+
+  if (
+    collapseRef.value?.contains(event.target) ||
+    togglerRef.value?.contains(event.target)
+  ) {
+    return
+  }
+
+  closeMobileMenu()
+}
+
 // Tutup menu otomatis saat berpindah rute
 watch(
   () => route.fullPath,
@@ -84,10 +117,12 @@ watch(
 onMounted(() => {
   handleScroll()
   window.addEventListener('scroll', handleScroll, { passive: true })
+  window.addEventListener('click', handleOutsideClick)
 })
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
+  window.removeEventListener('click', handleOutsideClick)
 })
 </script>
 
@@ -112,6 +147,17 @@ onUnmounted(() => {
       >
         <span class="material-symbols-outlined">construction</span> MyTools
       </RouterLink>
+      <button
+        type="button"
+        class="theme-toggle ms-auto ms-lg-2 me-2 me-lg-0 order-lg-last"
+        :aria-label="isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'"
+        :data-tooltip="isDark ? 'Mode terang' : 'Mode gelap'"
+        @click="toggleTheme"
+      >
+        <span class="material-symbols-outlined">
+          {{ isDark ? 'light_mode' : 'dark_mode' }}
+        </span>
+      </button>
 
       <button
         class="nav-toggler-btn d-lg-none"
@@ -121,6 +167,7 @@ onUnmounted(() => {
         :aria-label="isMenuOpen ? 'Tutup navigasi' : 'Buka menu navigasi'"
         :data-tooltip="isMenuOpen ? 'Tutup' : 'Menu'"
         @click="toggleMobileMenu"
+        ref="togglerRef"
       >
         <span class="nav-toggler-line"></span>
         <span class="nav-toggler-line"></span>
@@ -138,22 +185,19 @@ onUnmounted(() => {
           v-show="isMenuOpen"
           id="navbarNav"
           class="navbar-collapse"
+          ref="collapseRef"
         >
-          <ul class="navbar-nav ms-auto gap-1">
-            <li class="nav-item">
-              <RouterLink class="nav-link" to="/" @click="closeMobileMenu">Beranda</RouterLink>
-            </li>
-            <li class="nav-item">
-              <RouterLink class="nav-link" to="/tools" @click="closeMobileMenu">Alat</RouterLink>
-            </li>
-            <li class="nav-item">
-              <RouterLink class="nav-link" to="/about" @click="closeMobileMenu">Tentang</RouterLink>
-            </li>
-            <li class="nav-item">
-              <RouterLink class="nav-link" to="/service" @click="closeMobileMenu">Layanan</RouterLink>
-            </li>
-            <li class="nav-item">
-              <RouterLink class="nav-link" to="/contact" @click="closeMobileMenu">Kontak</RouterLink>
+          <ul class="navbar-nav mx-auto gap-1">
+            <li v-for="link in navLinks" :key="link.to" class="nav-item">
+              <RouterLink
+                class="nav-link"
+                :class="{ active: isActive(link) }"
+                :to="link.to"
+                :aria-current="isActive(link) ? 'page' : undefined"
+                @click="closeMobileMenu"
+              >
+                {{ link.label }}
+              </RouterLink>
             </li>
           </ul>
         </div>

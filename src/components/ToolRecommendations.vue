@@ -20,7 +20,7 @@ const recommendedTools = computed(() => {
 
   return currentCategory.value.items
     .filter(tool => tool.to !== route.path)
-    .slice(0, 3)
+    .slice(0, 6)
 })
 </script>
 
