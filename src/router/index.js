@@ -19,6 +19,9 @@ import TimezoneConverterView from '../views/tools/TimezoneConverterView.vue'
 import WordCounterView from '../views/tools/WordCounterView.vue'
 import PasswordGeneratorView from '../views/tools/PasswordGeneratorView.vue'
 import WhatsAppLinkView from '../views/tools/WhatsAppLinkView.vue'
+import ImageCompressorView from '../views/tools/ImageCompressorView.vue'
+import LoanCalculatorView from '../views/tools/LoanCalculatorView.vue'
+import QrScannerView from '../views/tools/QrScannerView.vue'
 
 const routes = [
     { path: '/', name: 'home', component: HomeView },
@@ -37,7 +40,9 @@ const routes = [
     { path: '/tools/date-calculator', name: 'date-calculator', component: DateCalculatorView },
     { path: '/tools/qr-generator', name: 'qr-generator', component: QrGeneratorView },
     { path: '/tools/whatsapp-link', name: 'whatsapp-link', component: WhatsAppLinkView },
-
+    { path: '/tools/image-compressor', name: 'image-compressor', component: ImageCompressorView },
+    { path: '/tools/loan-calculator', name: 'loan-calculator', component: LoanCalculatorView },
+    { path: '/tools/qr-scanner', name: 'qr-scanner', component: QrScannerView },
     // Route kategori dinamis
     {
         path: '/tools/category/:categoryId',

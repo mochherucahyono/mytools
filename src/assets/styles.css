@@ -365,7 +365,7 @@ body {
 /* Footer */
 
 footer {
-    background-color: #f6fffb;
+    background-color: #f0fdf8;
     border-top: 1px solid var(--border-color, #e2e8f0);
     padding-top: 3rem;
     color: var(--text-muted, #475569);

@@ -91,7 +91,7 @@ function scrollToTools() {
         </div>
 
         <h1 class="display-5 hero-title">
-          Selamat datang di <span class="hero-title-accent">MyTools</span>
+          Alat praktis untuk <span class="hero-title-accent">kebutuhan sehari-hari</span>
         </h1>
 
         <p class="hero-subtitle">
@@ -128,14 +128,11 @@ function scrollToTools() {
     <!-- Alat unggulan -->
     <section id="tools" class="py-5 border-top">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header section-header-center">
           <div>
             <h2 class="section-title">Alat yang tersedia</h2>
             <p class="section-subtitle">Pilih alat yang Anda butuhkan untuk memulai</p>
           </div>
-          <RouterLink to="/tools" class="btn btn-outline-modern">
-            Lihat semua alat <i class="fas fa-arrow-right fa-xs"></i>
-          </RouterLink>
         </div>
 
         <div class="row g-3">
@@ -162,7 +159,7 @@ function scrollToTools() {
     <!-- Kategori -->
     <section class="surface-section py-5">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header section-header-center">
           <div>
             <h2 class="section-title">Kategori alat</h2>
             <p class="section-subtitle">Jelajahi kumpulan alat berdasarkan kebutuhan Anda</p>

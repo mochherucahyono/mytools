@@ -13,6 +13,12 @@ export const toolCategories = [{
                 description: 'Hitung harga akhir, potongan hemat, dan pajak dengan cepat.',
                 icon: 'fas fa-percent',
                 to: '/tools/discount-calculator'
+            },
+            {
+                title: 'Kalkulator pinjaman',
+                description: 'Hitung cicilan pinjaman, bunga, dan total pembayaran dengan mudah.',
+                icon: 'fas fa-hand-holding-dollar',
+                to: '/tools/loan-calculator'
             }
         ]
     },
@@ -93,10 +99,22 @@ export const toolCategories = [{
                 to: '/tools/qr-generator'
             },
             {
+                title: 'Scanner QR code',
+                description: 'Pindai dan baca kode QR dari gambar atau kamera.',
+                icon: 'fas fa-qrcode',
+                to: '/tools/qr-scanner'
+            },
+            {
                 title: 'Generator tautan WhatsApp',
                 description: 'Buat link chat WhatsApp instan dengan pesan otomatis.',
                 icon: 'fab fa-whatsapp',
                 to: '/tools/whatsapp-link'
+            },
+            {
+                title: 'Kompres gambar',
+                description: 'Kompres ukuran file gambar tanpa mengurangi kualitas visual.',
+                icon: 'fas fa-image',
+                to: '/tools/image-compressor'
             }
         ]
     }

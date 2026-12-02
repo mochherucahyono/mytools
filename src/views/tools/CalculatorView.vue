@@ -150,7 +150,6 @@ function resetCalcForm() {
           </div>
         </div>
       </div>
-
       <ToolRecommendations />
     </div>
   </main>
