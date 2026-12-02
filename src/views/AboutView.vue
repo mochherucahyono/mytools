@@ -52,7 +52,7 @@ const paragraphs = [
                 <strong v-if="item.strongPrefix">{{ item.strongPrefix }}</strong>{{ item.rest }}
               </p>
 
-              <router-link to="/#tools" class="d-block text-decoration-none text-reset">
+              <router-link to="/tools" class="d-block text-decoration-none text-reset">
                 <div
                   class="p-3 rounded-3 text-center border border-accent-subtle"
                 >
