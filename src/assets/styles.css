@@ -1326,6 +1326,9 @@ footer {
 }
 
 @media (max-width: 575.98px) {
+    html {
+        font-size: 95% !important;
+    }
     .container {
         padding-left: 1.25rem;
         padding-right: 1.25rem;

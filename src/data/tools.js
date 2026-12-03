@@ -147,5 +147,17 @@ export const toolCategories = [{
                 to: '/tools/image-compressor'
             }
         ]
-    }
+    },
+    {
+        id: 'home-business',
+        title: 'Rumah & Usaha',
+        icon: 'fas fa-house',
+        items: [{
+                title: 'Kalkulator bahan bangunan',
+                description: 'Perkirakan kebutuhan keramik, cat, dan bata dari ukuran ruangan atau dinding.',
+                icon: 'fas fa-cubes',
+                to: '/tools/building-material-calculator'
+            }
+        ]
+    },
 ]

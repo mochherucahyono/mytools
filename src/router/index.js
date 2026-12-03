@@ -42,6 +42,9 @@ import QrScannerView from '../views/tools/QrScannerView.vue'
 import WhatsAppLinkView from '../views/tools/WhatsAppLinkView.vue'
 import ImageCompressorView from '../views/tools/ImageCompressorView.vue'
 
+// Rumah dan Usaha
+import BuildingMaterialView from '../views/tools/BuildingMaterialView.vue'
+
 const routes = [
     // Halaman utama dan umum
     { path: '/', name: 'home', component: HomeView },
@@ -78,7 +81,12 @@ const routes = [
     { path: '/tools/qr-scanner', name: 'qr-scanner', component: QrScannerView },
     { path: '/tools/whatsapp-link-generator', name: 'whatsapp-link-generator', component: WhatsAppLinkView },
     { path: '/tools/image-compressor', name: 'image-compressor', component: ImageCompressorView },
-
+    // Rumah dan Usaha
+    {
+        path: '/tools/building-material-calculator',
+        name: 'building-material',
+        component: BuildingMaterialView
+    },
     // Rute kategori dinamis dan halaman informasi
     {
         path: '/tools/category/:categoryId',
