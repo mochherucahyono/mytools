@@ -8,7 +8,7 @@ const featuredTools = [
     title: 'Kalkulator BMI',
     description: 'Hitung indeks massa tubuh untuk memantau berat badan ideal.',
     icon: 'fas fa-weight-scale',
-    to: '/tools/weight'
+    to: '/tools/bmi-calculator'
   },
   {
     category: 'Perhitungan',
@@ -18,11 +18,11 @@ const featuredTools = [
     to: '/tools/calculator'
   },
   {
-    category: 'Keuangan',
+    category: 'Konversi',
     title: 'Konversi mata uang',
     description: 'Konversi nilai tukar Rupiah ke berbagai mata uang asing.',
     icon: 'fas fa-coins',
-    to: '/tools/money-conversion'
+    to: '/tools/currency-converter'
   },
   {
     category: 'Produktivitas',
@@ -95,8 +95,7 @@ function scrollToTools() {
         </h1>
 
         <p class="hero-subtitle">
-          Platform web yang menyediakan berbagai alat fungsional seperti kalkulator matematis,
-          konversi mata uang, dan alat bantu produktivitas harian dengan cepat dan praktis.
+          Platform web dengan berbagai alat fungsional: kalkulator keuangan dan kesehatan, konverter, serta alat bantu teks, QR, dan gambar.
         </p>
 
         <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">

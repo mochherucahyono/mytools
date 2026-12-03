@@ -1,7 +1,31 @@
 export const toolCategories = [{
-        id: 'math-finance',
-        title: 'Perhitungan',
-        icon: 'fas fa-calculator',
+        id: 'finance',
+        title: 'Keuangan',
+        icon: 'fas fa-wallet',
+        items: [{
+                title: 'Kalkulator diskon',
+                description: 'Hitung harga setelah diskon, besar potongan, dan total hemat.',
+                icon: 'fas fa-tags',
+                to: '/tools/discount-calculator'
+            },
+            {
+                title: 'Kalkulator PPN',
+                description: 'Tambah atau pecah Pajak Pertambahan Nilai (PPN) dari harga dengan cepat.',
+                icon: 'fas fa-receipt',
+                to: '/tools/vat-calculator'
+            },
+            {
+                title: 'Kalkulator pinjaman',
+                description: 'Hitung cicilan pinjaman, bunga, dan total pembayaran dengan mudah.',
+                icon: 'fas fa-hand-holding-dollar',
+                to: '/tools/loan-calculator'
+            }
+        ]
+    },
+    {
+        id: 'math-time',
+        title: 'Matematika & Waktu',
+        icon: 'fas fa-square-root-variable',
         items: [{
                 title: 'Kalkulator matematika',
                 description: 'Hitung operasi matematika dasar dengan cepat dan mudah.',
@@ -9,28 +33,16 @@ export const toolCategories = [{
                 to: '/tools/calculator'
             },
             {
-                title: 'Kalkulator diskon',
-                description: 'Hitung harga akhir, potongan hemat, dan pajak dengan cepat.',
-                icon: 'fas fa-percent',
-                to: '/tools/discount-calculator'
-            },
-            {
-                title: 'Kalkulator pinjaman',
-                description: 'Hitung cicilan pinjaman, bunga, dan total pembayaran dengan mudah.',
-                icon: 'fas fa-hand-holding-dollar',
-                to: '/tools/loan-calculator'
-            },
-            {
                 title: 'Kalkulator persen',
-                description: 'Hitung persentase dari suatu nilai dengan cepat dan mudah.',
+                description: 'Hitung persen dari angka, kenaikan atau penurunan persen, dan tambah kurang persen.',
                 icon: 'fas fa-percent',
                 to: '/tools/percentage-calculator'
             },
             {
-                title: 'Kalkulator PPN',
-                description: 'Hitung pajak penjualan (PPN) dengan cepat dan mudah.',
-                icon: 'fas fa-percentage',
-                to: '/tools/ppn'
+                title: 'Kalkulator tanggal & usia',
+                description: 'Hitung selisih hari antar tanggal maupun usia detail.',
+                icon: 'fas fa-calendar-days',
+                to: '/tools/date-calculator'
             }
         ]
     },
@@ -42,11 +54,11 @@ export const toolCategories = [{
                 title: 'Kalkulator BMI',
                 description: 'Hitung indeks massa tubuh untuk memantau berat badan ideal.',
                 icon: 'fas fa-weight-scale',
-                to: '/tools/weight'
+                to: '/tools/bmi-calculator'
             },
             {
                 title: 'Kalkulator kalori harian',
-                description: 'Hitung kebutuhan kalori harian (BMR & TDEE) serta makronutrien.',
+                description: 'Hitung BMR, TDEE, dan kebutuhan kalori harian sesuai tingkat aktivitas.',
                 icon: 'fas fa-fire-flame-curved',
                 to: '/tools/calorie-calculator'
             },
@@ -54,13 +66,7 @@ export const toolCategories = [{
                 title: 'Kalkulator kebutuhan air',
                 description: 'Hitung target minum harian dalam liter, gelas, atau botol.',
                 icon: 'fas fa-droplet',
-                to: '/tools/water-intake'
-            },
-            {
-                title: 'Kalkulator BMR & TDEE',
-                description: 'Hitung kebutuhan kalori harian (BMR & TDEE) serta makronutrien.',
-                icon: 'fas fa-fire',
-                to: '/tools/bmr-tdee'
+                to: '/tools/water-intake-calculator'
             }
         ]
     },
@@ -72,7 +78,7 @@ export const toolCategories = [{
                 title: 'Konversi mata uang',
                 description: 'Konversi nilai tukar Rupiah ke berbagai mata uang asing.',
                 icon: 'fas fa-coins',
-                to: '/tools/money-conversion'
+                to: '/tools/currency-converter'
             },
             {
                 title: 'Konverter satuan',
@@ -85,13 +91,19 @@ export const toolCategories = [{
                 description: 'Konversi tanggal dan jam antar WIB, WITA, WIT, serta zona waktu dunia secara praktis.',
                 icon: 'fas fa-clock',
                 to: '/tools/timezone-converter'
+            },
+            {
+                title: 'Angka ke terbilang',
+                description: 'Ubah angka menjadi tulisan terbilang bahasa Indonesia, cocok untuk kuitansi.',
+                icon: 'fas fa-spell-check',
+                to: '/tools/number-to-words-converter'
             }
         ]
     },
     {
-        id: 'productivity',
-        title: 'Produktivitas',
-        icon: 'fas fa-bolt',
+        id: 'text-security',
+        title: 'Teks & Keamanan',
+        icon: 'fas fa-lock',
         items: [{
                 title: 'Penghitung kata',
                 description: 'Hitung jumlah kata, karakter, kalimat, dan waktu baca.',
@@ -101,16 +113,16 @@ export const toolCategories = [{
             {
                 title: 'Password generator',
                 description: 'Buat kata sandi acak yang kuat sesuai kebutuhan Anda.',
-                icon: 'fas fa-shield-halved',
+                icon: 'fas fa-key',
                 to: '/tools/password-generator'
-            },
-            {
-                title: 'Kalkulator tanggal & usia',
-                description: 'Hitung selisih hari antar tanggal maupun usia detail.',
-                icon: 'fas fa-calendar-days',
-                to: '/tools/date-calculator'
-            },
-            {
+            }
+        ]
+    },
+    {
+        id: 'code-media',
+        title: 'Kode & Media',
+        icon: 'fas fa-photo-film',
+        items: [{
                 title: 'QR code generator',
                 description: 'Buat QR code untuk teks, URL, vCard, WiFi, email, SMS, dan WA.',
                 icon: 'fas fa-qrcode',
@@ -119,19 +131,19 @@ export const toolCategories = [{
             {
                 title: 'Scanner QR code',
                 description: 'Pindai dan baca kode QR dari gambar atau kamera.',
-                icon: 'fas fa-qrcode',
+                icon: 'fas fa-camera',
                 to: '/tools/qr-scanner'
             },
             {
                 title: 'Generator tautan WhatsApp',
                 description: 'Buat link chat WhatsApp instan dengan pesan otomatis.',
                 icon: 'fab fa-whatsapp',
-                to: '/tools/whatsapp-link'
+                to: '/tools/whatsapp-link-generator'
             },
             {
                 title: 'Kompres gambar',
                 description: 'Kompres ukuran file gambar tanpa mengurangi kualitas visual.',
-                icon: 'fas fa-image',
+                icon: 'fas fa-compress',
                 to: '/tools/image-compressor'
             }
         ]
