@@ -6,9 +6,7 @@ const currentYear = new Date().getFullYear()
 const navLinks = [
   { to: '/', label: 'Beranda' },
   { to: '/tools', label: 'Alat' },
-  { to: '/about', label: 'Tentang' },
-  { to: '/service', label: 'Layanan' },
-  { to: '/contact', label: 'Kontak' }
+  { to: '/service', label: 'Layanan' }
 ]
 
 function scrollToTop() {
@@ -27,7 +25,7 @@ function scrollToTop() {
             MyTools
           </RouterLink>
           <p class="footer-about">
-            Kumpulan alat online gratis untuk kalkulasi, konversi, dan produktivitas harian.
+            Kumpulan alat online gratis untuk kalkulator keuangan dan kesehatan, konverter, serta alat bantu teks, QR, dan gambar.
             Cepat, ringan, dan bisa dipakai kapan saja.
           </p>
         </div>

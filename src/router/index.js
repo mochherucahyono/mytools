@@ -23,7 +23,6 @@ import DateCalculatorView from '../views/tools/DateCalculatorView.vue'
 // Kesehatan
 import WeightView from '../views/tools/WeightView.vue'
 import CalorieCalculatorView from '../views/tools/CalorieCalculatorView.vue'
-import BmrTdeeView from '../views/tools/BmrTdeeView.vue'
 import WaterIntakeView from '../views/tools/WaterIntakeView.vue'
 
 // Konversi
@@ -45,6 +44,9 @@ import ImageCompressorView from '../views/tools/ImageCompressorView.vue'
 // Rumah dan Usaha
 import BuildingMaterialView from '../views/tools/BuildingMaterialView.vue'
 
+// Pengaturan dan preferensi pengguna
+import SettingsView from '../views/SettingsView.vue'
+
 const routes = [
     // Halaman utama dan umum
     { path: '/', name: 'home', component: HomeView },
@@ -63,7 +65,6 @@ const routes = [
     // Kesehatan
     { path: '/tools/bmi-calculator', name: 'bmi-calculator', component: WeightView },
     { path: '/tools/calorie-calculator', name: 'calorie-calculator', component: CalorieCalculatorView },
-    { path: '/tools/bmr-tdee', name: 'bmr-tdee', component: BmrTdeeView },
     { path: '/tools/water-intake-calculator', name: 'water-intake-calculator', component: WaterIntakeView },
 
     // Konversi
@@ -84,7 +85,7 @@ const routes = [
     // Rumah dan Usaha
     {
         path: '/tools/building-material-calculator',
-        name: 'building-material',
+        name: 'building-material-calculator',
         component: BuildingMaterialView
     },
     // Rute kategori dinamis dan halaman informasi
@@ -96,7 +97,10 @@ const routes = [
     // Halaman umum lainnya
     { path: '/about', name: 'about', component: AboutView },
     { path: '/service', name: 'service', component: ServiceView },
-    { path: '/contact', name: 'contact', component: ContactView }
+    { path: '/contact', name: 'contact', component: ContactView },
+
+    // Pengaturan dan preferensi pengguna
+    { path: '/settings', name: 'settings', component: SettingsView },
 ]
 
 const router = createRouter({

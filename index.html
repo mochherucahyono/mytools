@@ -5,6 +5,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>MyTools</title>
+    <script>
+        (function() {
+            try {
+                var saved = window.localStorage.getItem('mytools-theme');
+                var pref = (saved === 'light' || saved === 'dark' || saved === 'system') ? saved : 'system';
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var resolved = pref === 'system' ? (prefersDark ? 'dark' : 'light') : pref;
+                document.documentElement.setAttribute('data-theme', resolved);
+                document.documentElement.setAttribute('data-bs-theme', resolved);
+            } catch (e) {}
+        })();
+    </script>
     <link rel="icon" type="image/png" href="./my-tools.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

@@ -7,6 +7,13 @@ import './assets/styles.css'
 import App from './App.vue'
 import router from './router'
 
+import { useTheme } from './composables/useTheme'
+import { initSettings } from './composables/useSettings'
+
+// Inisialisasi tema dan pengaturan sebelum membuat aplikasi
+useTheme()
+initSettings()
+
 const app = createApp(App)
 app.use(router)
 app.mount('#app')

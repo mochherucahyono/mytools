@@ -14,9 +14,7 @@ const showBackBtn = computed(() => route.path.startsWith('/tools/'))
 const navLinks = [
   { to: '/', label: 'Beranda', exact: true },
   { to: '/tools', label: 'Alat' },
-  { to: '/about', label: 'Tentang' },
-  { to: '/service', label: 'Layanan' },
-  { to: '/contact', label: 'Kontak' }
+  { to: '/service', label: 'Layanan' }
 ]
 
 function isActive(link) {
@@ -147,9 +145,21 @@ onUnmounted(() => {
       >
         <span class="material-symbols-outlined">construction</span> MyTools
       </RouterLink>
+
+      <RouterLink
+        to="/settings"
+        class="theme-toggle text-decoration-none ms-auto ms-lg-2 me-1 me-lg-0 order-lg-last"
+        aria-label="Pengaturan"
+        data-tooltip="Pengaturan"
+        :aria-current="route.path === '/settings' ? 'page' : undefined"
+        @click="closeMobileMenu"
+      >
+        <span class="material-symbols-outlined">settings</span>
+      </RouterLink>
+
       <button
         type="button"
-        class="theme-toggle ms-auto ms-lg-2 me-2 me-lg-0 order-lg-last"
+        class="theme-toggle ms-lg-2 me-2 me-lg-0 order-lg-last"
         :aria-label="isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'"
         :data-tooltip="isDark ? 'Mode terang' : 'Mode gelap'"
         @click="toggleTheme"

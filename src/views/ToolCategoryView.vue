@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { toolCategories } from '../data/tools'
+import CategoryRecommendations from '../components/CategoryRecommendations.vue'
 
 const route = useRoute()
 
@@ -59,6 +60,7 @@ const category = computed(() =>
           Kembali ke semua alat
         </RouterLink>
       </div>
+      <CategoryRecommendations :currentCategory="category" />
     </div>
   </main>
 </template>

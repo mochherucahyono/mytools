@@ -4,28 +4,24 @@ import { toolCategories } from '../data/tools'
 
 const featuredTools = [
   {
-    category: 'Kesehatan',
     title: 'Kalkulator BMI',
     description: 'Hitung indeks massa tubuh untuk memantau berat badan ideal.',
     icon: 'fas fa-weight-scale',
     to: '/tools/bmi-calculator'
   },
   {
-    category: 'Perhitungan',
     title: 'Kalkulator matematika',
     description: 'Hitung operasi matematika dasar dengan cepat dan mudah.',
     icon: 'fas fa-calculator',
     to: '/tools/calculator'
   },
   {
-    category: 'Konversi',
     title: 'Konversi mata uang',
     description: 'Konversi nilai tukar Rupiah ke berbagai mata uang asing.',
     icon: 'fas fa-coins',
     to: '/tools/currency-converter'
   },
   {
-    category: 'Produktivitas',
     title: 'Kalkulator tanggal & usia',
     description: 'Hitung selisih hari antar tanggal maupun usia detail.',
     icon: 'fas fa-calendar-days',
@@ -145,7 +141,6 @@ function scrollToTools() {
               <div class="tool-icon">
                 <i :class="tool.icon"></i>
               </div>
-              <span class="tool-card-tag">{{ tool.category }}</span>
               <h3 class="card-title">{{ tool.title }}</h3>
               <p class="card-text flex-grow-1">{{ tool.description }}</p>
               <i class="fas fa-arrow-up-right-from-square category-card-arrow"></i>
