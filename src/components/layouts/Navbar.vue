@@ -1,15 +1,15 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { useTheme } from '../../composables/useTheme'
 
 const route = useRoute()
 const isScrolled = ref(false)
 const isMenuOpen = ref(false)
-const { isDark, toggleTheme } = useTheme()
 
-const showBackBtn = computed(() => route.path.startsWith('/tools/'))
-
+const isSettingsPage = computed(() => route.path === '/settings')
+const showBackBtn = computed(
+  () => route.path.startsWith('/tools/') || isSettingsPage.value
+)
 // exact: true = hanya aktif jika path sama persis (wajib untuk "/" agar tidak aktif di semua halaman)
 const navLinks = [
   { to: '/', label: 'Beranda', exact: true },
@@ -138,7 +138,7 @@ onUnmounted(() => {
         <span class="material-symbols-outlined">arrow_back</span>
       </RouterLink>
       <RouterLink
-        v-else
+        v-else-if="!isSettingsPage"
         class="navbar-brand"
         to="/"
         @click="closeMobileMenu"
@@ -147,6 +147,7 @@ onUnmounted(() => {
       </RouterLink>
 
       <RouterLink
+        v-if="!isSettingsPage"
         to="/settings"
         class="theme-toggle text-decoration-none ms-auto ms-lg-2 me-1 me-lg-0 order-lg-last"
         aria-label="Pengaturan"
@@ -158,18 +159,7 @@ onUnmounted(() => {
       </RouterLink>
 
       <button
-        type="button"
-        class="theme-toggle ms-lg-2 me-2 me-lg-0 order-lg-last"
-        :aria-label="isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'"
-        :data-tooltip="isDark ? 'Mode terang' : 'Mode gelap'"
-        @click="toggleTheme"
-      >
-        <span class="material-symbols-outlined">
-          {{ isDark ? 'light_mode' : 'dark_mode' }}
-        </span>
-      </button>
-
-      <button
+        v-if="!isSettingsPage"
         class="nav-toggler-btn d-lg-none"
         type="button"
         aria-controls="navbarNav"
@@ -185,6 +175,7 @@ onUnmounted(() => {
       </button>
 
       <Transition
+        v-if="!isSettingsPage"
         :css="false"
         @enter="onEnter"
         @after-enter="onAfterEnter"
