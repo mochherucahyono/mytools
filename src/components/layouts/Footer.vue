@@ -27,7 +27,7 @@ function scrollToTop() {
             MyTools
           </RouterLink>
           <p class="footer-about">
-            Kumpulan alat online gratis untuk kalkulator keuangan dan kesehatan, konverter, serta alat bantu teks, QR, dan gambar.
+            Alat online gratis untuk kalkulator keuangan, kesehatan, konverter, alat bantu teks, QR, dan gambar.
             Cepat, ringan, dan bisa dipakai kapan saja.
           </p>
         </div>

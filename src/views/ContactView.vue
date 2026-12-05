@@ -6,7 +6,6 @@ const { showAlert } = useAlert()
 
 // Nomor WhatsApp tujuan: format internasional tanpa tanda + atau spasi
 const WHATSAPP_NUMBER = '6283833537310'
-const WHATSAPP_DISPLAY = '+62 838-3353-7310'
 const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}`
 
 const form = reactive({
@@ -14,17 +13,6 @@ const form = reactive({
   pesan: ''
 })
 
-const contactItems = [
-  {
-    icon: 'fas fa-map-marker-alt',
-    text: 'Bendiljati Kulon, Sumbergempol, Tulungagung, Jawa Timur'
-  },
-  {
-    icon: 'fab fa-whatsapp',
-    text: WHATSAPP_DISPLAY,
-    href: whatsappLink
-  }
-]
 
 function sendViaWhatsApp() {
   const nama = form.nama.trim()
@@ -105,28 +93,7 @@ function sendViaWhatsApp() {
             </div>
           </div>
 
-          <div class="col-lg-4">
-            <div class="contact-info-box h-100 d-flex flex-column gap-3">
-              <h2 class="h6 fw-bold mb-1">Informasi Kontak</h2>
-              <div
-                v-for="info in contactItems"
-                :key="info.text"
-                class="contact-info-item"
-              >
-                <i :class="info.icon"></i>
-                <a
-                  v-if="info.href"
-                  :href="info.href"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link-accent"
-                >
-                  {{ info.text }}
-                </a>
-                <span v-else>{{ info.text }}</span>
-              </div>
-            </div>
-          </div>
+          
         </div>
       </div>
     </section>

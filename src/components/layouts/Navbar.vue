@@ -142,6 +142,7 @@ onUnmounted(() => {
       <RouterLink
         v-else-if="!isSettingsPage"
         class="navbar-brand"
+        data-tooltip="Beranda MyTools"
         to="/"
         @click="closeMobileMenu"
       >
