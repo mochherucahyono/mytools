@@ -1,4 +1,5 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
+import { toolCategories } from '../data/tools.js';
 
 // Halaman umum
 import HomeView from '../views/HomeView.vue'
@@ -52,61 +53,63 @@ import SettingsView from '../views/SettingsView.vue'
 
 const routes = [
     // Halaman utama dan umum
-    { path: '/', name: 'home', component: HomeView },
-    { path: '/tools', name: 'tools', component: ToolsView },
+    { path: '/', name: 'home', component: HomeView, meta: { title: 'Beranda' } },
+    { path: '/tools', name: 'tools', component: ToolsView, meta: { title: 'Semua Alat' } },
 
     // Keuangan
-    { path: '/tools/discount-calculator', name: 'discount-calculator', component: DiscountCalculatorView },
-    { path: '/tools/vat-calculator', name: 'vat-calculator', component: PpnView },
-    { path: '/tools/loan-calculator', name: 'loan-calculator', component: LoanCalculatorView },
+    { path: '/tools/discount-calculator', name: 'discount-calculator', component: DiscountCalculatorView, meta: { title: 'Kalkulator Diskon' } },
+    { path: '/tools/vat-calculator', name: 'vat-calculator', component: PpnView, meta: { title: 'Kalkulator PPN' } },
+    { path: '/tools/loan-calculator', name: 'loan-calculator', component: LoanCalculatorView, meta: { title: 'Kalkulator Pinjaman' } },
 
     // Matematika & Waktu
-    { path: '/tools/calculator', name: 'calculator', component: CalculatorView },
-    { path: '/tools/percentage-calculator', name: 'percentage-calculator', component: PercentageView },
-    { path: '/tools/date-calculator', name: 'date-calculator', component: DateCalculatorView },
+    { path: '/tools/calculator', name: 'calculator', component: CalculatorView, meta: { title: 'Kalkulator' } },
+    { path: '/tools/percentage-calculator', name: 'percentage-calculator', component: PercentageView, meta: { title: 'Kalkulator Persentase' } },
+    { path: '/tools/date-calculator', name: 'date-calculator', component: DateCalculatorView, meta: { title: 'Kalkulator Tanggal' } },
 
     // Kesehatan
-    { path: '/tools/bmi-calculator', name: 'bmi-calculator', component: WeightView },
-    { path: '/tools/calorie-calculator', name: 'calorie-calculator', component: CalorieCalculatorView },
-    { path: '/tools/water-intake-calculator', name: 'water-intake-calculator', component: WaterIntakeView },
+    { path: '/tools/bmi-calculator', name: 'bmi-calculator', component: WeightView, meta: { title: 'Kalkulator BMI' } },
+    { path: '/tools/calorie-calculator', name: 'calorie-calculator', component: CalorieCalculatorView, meta: { title: 'Kalkulator Kalori' } },
+    { path: '/tools/water-intake-calculator', name: 'water-intake-calculator', component: WaterIntakeView, meta: { title: 'Kalkulator Asupan Air' } },
 
     // Konversi
-    { path: '/tools/currency-converter', name: 'currency-converter', component: MoneyConversionView },
-    { path: '/tools/unit-converter', name: 'unit-converter', component: UnitConverterView },
-    { path: '/tools/timezone-converter', name: 'timezone-converter', component: TimezoneConverterView },
-    { path: '/tools/number-to-words-converter', name: 'number-to-words-converter', component: NumberToWordsView },
+    { path: '/tools/currency-converter', name: 'currency-converter', component: MoneyConversionView, meta: { title: 'Konverter Mata Uang' } },
+    { path: '/tools/unit-converter', name: 'unit-converter', component: UnitConverterView, meta: { title: 'Konverter Satuan' } },
+    { path: '/tools/timezone-converter', name: 'timezone-converter', component: TimezoneConverterView, meta: { title: 'Konverter Zona Waktu' } },
+    { path: '/tools/number-to-words-converter', name: 'number-to-words-converter', component: NumberToWordsView, meta: { title: 'Konverter Angka ke Kata' } },
 
     // Teks & Keamanan
-    { path: '/tools/word-counter', name: 'word-counter', component: WordCounterView },
-    { path: '/tools/password-generator', name: 'password-generator', component: PasswordGeneratorView },
+    { path: '/tools/word-counter', name: 'word-counter', component: WordCounterView, meta: { title: 'Penghitung Kata' } },
+    { path: '/tools/password-generator', name: 'password-generator', component: PasswordGeneratorView, meta: { title: 'Generator Kata Sandi' } },
 
     // Kode & Media
-    { path: '/tools/qr-generator', name: 'qr-generator', component: QrGeneratorView },
-    { path: '/tools/qr-scanner', name: 'qr-scanner', component: QrScannerView },
-    { path: '/tools/whatsapp-link-generator', name: 'whatsapp-link-generator', component: WhatsAppLinkView },
-    { path: '/tools/image-compressor', name: 'image-compressor', component: ImageCompressorView },
+    { path: '/tools/qr-generator', name: 'qr-generator', component: QrGeneratorView, meta: { title: 'Generator QR Code' } },
+    { path: '/tools/qr-scanner', name: 'qr-scanner', component: QrScannerView, meta: { title: 'Pemindai QR Code' } },
+    { path: '/tools/whatsapp-link-generator', name: 'whatsapp-link-generator', component: WhatsAppLinkView, meta: { title: 'Generator Tautan WhatsApp' } },
+    { path: '/tools/image-compressor', name: 'image-compressor', component: ImageCompressorView, meta: { title: 'Kompresor Gambar' } },
     // Rumah dan Usaha
     {
         path: '/tools/building-material-calculator',
         name: 'building-material-calculator',
-        component: BuildingMaterialView
+        component: BuildingMaterialView,
+        meta: { title: 'Kalkulator Material Bangunan' }
     },
 
     // Islam dan Budaya
-    { path: '/tools/qibla-finder', name: 'qibla-finder', component: QiblaFinderView },
+    { path: '/tools/qibla-finder', name: 'qibla-finder', component: QiblaFinderView, meta: { title: 'Pencari Qibla' } },
     // Rute kategori dinamis dan halaman informasi
     {
         path: '/tools/category/:categoryId',
         name: 'tool-category',
-        component: ToolCategoryView
+        component: ToolCategoryView,
+        meta: { title: 'Kategori Alat' }
     },
     // Halaman umum lainnya
-    { path: '/about', name: 'about', component: AboutView },
-    { path: '/service', name: 'service', component: ServiceView },
-    { path: '/contact', name: 'contact', component: ContactView },
+    { path: '/about', name: 'about', component: AboutView, meta: { title: 'Tentang Kami' } },
+    { path: '/service', name: 'service', component: ServiceView, meta: { title: 'Layanan' } },
+    { path: '/contact', name: 'contact', component: ContactView, meta: { title: 'Hubungi Kami' } },
 
     // Pengaturan dan preferensi pengguna
-    { path: '/settings', name: 'settings', component: SettingsView },
+    { path: '/settings', name: 'settings', component: SettingsView, meta: { title: 'Pengaturan' } },
 ]
 
 const router = createRouter({
@@ -116,6 +119,15 @@ const router = createRouter({
     scrollBehavior() {
         return { top: 0 }
     }
+})
+
+router.afterEach((to) => {
+    const category = to.name === 'tool-category' ?
+        toolCategories.find((item) => item.id === to.params.categoryId) :
+        undefined
+
+    const title = category?.title ?? to.meta.title
+    document.title = title ? `${title} - MyTools` : 'MyTools'
 })
 
 export default router
