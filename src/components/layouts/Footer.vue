@@ -6,7 +6,9 @@ const currentYear = new Date().getFullYear()
 const navLinks = [
   { to: '/', label: 'Beranda' },
   { to: '/tools', label: 'Alat' },
-  { to: '/service', label: 'Layanan' }
+  { to: '/about', label: 'Tentang'},
+  { to: '/service', label: 'Layanan' },
+  { to: '/contact', label: 'Kontak' }
 ]
 
 function scrollToTop() {

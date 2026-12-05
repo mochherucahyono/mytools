@@ -44,6 +44,9 @@ import ImageCompressorView from '../views/tools/ImageCompressorView.vue'
 // Rumah dan Usaha
 import BuildingMaterialView from '../views/tools/BuildingMaterialView.vue'
 
+// Islam dan Budaya
+import QiblaFinderView from '../views/tools/QiblaFinderView.vue'
+
 // Pengaturan dan preferensi pengguna
 import SettingsView from '../views/SettingsView.vue'
 
@@ -88,6 +91,9 @@ const routes = [
         name: 'building-material-calculator',
         component: BuildingMaterialView
     },
+
+    // Islam dan Budaya
+    { path: '/tools/qibla-finder', name: 'qibla-finder', component: QiblaFinderView },
     // Rute kategori dinamis dan halaman informasi
     {
         path: '/tools/category/:categoryId',

@@ -153,11 +153,21 @@ export const toolCategories = [{
         title: 'Rumah & Usaha',
         icon: 'fas fa-house',
         items: [{
-                title: 'Kalkulator bahan bangunan',
-                description: 'Perkirakan kebutuhan keramik, cat, dan bata dari ukuran ruangan atau dinding.',
-                icon: 'fas fa-cubes',
-                to: '/tools/building-material-calculator'
-            }
-        ]
+            title: 'Kalkulator bahan bangunan',
+            description: 'Perkirakan kebutuhan keramik, cat, dan bata dari ukuran ruangan atau dinding.',
+            icon: 'fas fa-cubes',
+            to: '/tools/building-material-calculator'
+        }]
+    },
+    {
+        id: 'faith-culture',
+        title: 'Islami & Budaya',
+        icon: 'fas fa-mosque',
+        items: [{
+            title: 'Arah kiblat',
+            description: 'Cari arah kiblat dari lokasi Anda, lengkap dengan kompas dan jarak ke Ka\'bah.',
+            icon: 'fas fa-compass',
+            to: '/tools/qibla-finder'
+        }]
     },
 ]

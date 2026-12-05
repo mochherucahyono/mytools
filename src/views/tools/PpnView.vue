@@ -8,14 +8,14 @@ const { showAlert } = useAlert()
 // Tarif yang bisa dipilih. Nilai tarif ada di satu tempat agar mudah diubah
 // jika aturan pemerintah berubah.
 const tarifOptions = [
-  { key: '11', label: '11% (barang/jasa umum, tarif efektif)', value: 11 },
-  { key: '12', label: '12% (barang mewah)', value: 12 },
-  { key: 'custom', label: 'Tarif lain...', value: null }
+  { key: '11', label: '11%', catatan: 'Barang/jasa umum (tarif efektif)', value: 11 },
+  { key: '12', label: '12%', catatan: 'Barang mewah', value: 12 },
+  { key: 'custom', label: 'Lainnya', catatan: 'Masukkan tarif sendiri', value: null }
 ]
 
 const modes = [
-  { key: 'tambah', label: 'Tambah PPN', field: 'Harga sebelum PPN (Rp)' },
-  { key: 'pecah', label: 'Pecah PPN', field: 'Harga termasuk PPN (Rp)' }
+  { key: 'tambah', label: 'Tambah PPN', icon: 'fas fa-plus', field: 'Harga sebelum PPN (Rp)' },
+  { key: 'pecah', label: 'Pecah PPN', icon: 'fas fa-scissors', field: 'Harga termasuk PPN (Rp)' }
 ]
 
 const modeKey = ref('tambah')
@@ -23,9 +23,10 @@ const tarifKey = ref('11')
 const tarifCustom = ref('')
 const harga = ref('')
 
-const hasil = ref(null) // { dpp, ppn, total }
+const hasil = ref(null) // { dpp, ppn, total, tarif }
 
 const modeAktif = computed(() => modes.find((m) => m.key === modeKey.value))
+const tarifAktif = computed(() => tarifOptions.find((t) => t.key === tarifKey.value))
 const pakaiCustom = computed(() => tarifKey.value === 'custom')
 
 function formatRupiah(value) {
@@ -36,12 +37,16 @@ function formatRupiah(value) {
   })
 }
 
+function btnClass(aktif) {
+  return aktif ? 'btn btn-accent flex-fill active' : 'btn btn-soft-secondary flex-fill'
+}
+
 function ambilTarif() {
   if (pakaiCustom.value) {
     const t = parseFloat(tarifCustom.value)
     return Number.isNaN(t) ? null : t
   }
-  return tarifOptions.find((t) => t.key === tarifKey.value).value
+  return tarifAktif.value.value
 }
 
 function hitung() {
@@ -82,11 +87,17 @@ function hitung() {
     ppn = total - dpp
   }
 
-  hasil.value = { dpp, ppn, total }
+  hasil.value = { dpp, ppn, total, tarif }
 }
 
-function gantiMode() {
+function setMode(key) {
+  if (modeKey.value === key) return
+  modeKey.value = key
   hasil.value = null
+}
+
+function setTarif(key) {
+  tarifKey.value = key
 }
 
 function resetForm() {
@@ -119,112 +130,135 @@ async function salinTotal() {
       </div>
 
       <div class="row justify-content-center">
-        <div class="col-md-7 col-lg-5">
+        <div class="col-12 col-xl-10">
           <div class="tool-box">
-            <form @submit.prevent="hitung">
-              <div class="mb-3">
-                <label for="mode" class="form-label">Jenis Perhitungan</label>
-                <select
-                  id="mode"
-                  v-model="modeKey"
-                  class="form-select"
-                  name="mode"
-                  @change="gantiMode"
-                >
-                  <option v-for="m in modes" :key="m.key" :value="m.key">
-                    {{ m.label }}
-                  </option>
-                </select>
+            <div class="row g-4 align-items-stretch">
+              <!-- KOLOM KIRI: Form -->
+              <div class="col-lg-6">
+                <form novalidate @submit.prevent="hitung">
+                  <div class="mb-3">
+                    <label class="form-label">Jenis Perhitungan</label>
+                    <div class="d-flex gap-2" role="group" aria-label="Pilih jenis perhitungan">
+                      <button
+                        v-for="m in modes"
+                        :key="m.key"
+                        type="button"
+                        :class="btnClass(modeKey === m.key)"
+                        :aria-pressed="modeKey === m.key"
+                        @click="setMode(m.key)"
+                      >
+                        <i :class="[m.icon, 'me-1']"></i> {{ m.label }}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="harga" class="form-label">{{ modeAktif.field }}</label>
+                    <input
+                      id="harga"
+                      v-model="harga"
+                      type="number"
+                      step="any"
+                      min="0"
+                      class="form-control"
+                      name="harga"
+                      placeholder="0"
+                    />
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">Tarif PPN</label>
+                    <div class="d-flex gap-2" role="group" aria-label="Pilih tarif PPN">
+                      <button
+                        v-for="t in tarifOptions"
+                        :key="t.key"
+                        type="button"
+                        :class="btnClass(tarifKey === t.key)"
+                        :aria-pressed="tarifKey === t.key"
+                        @click="setTarif(t.key)"
+                      >
+                        {{ t.label }}
+                      </button>
+                    </div>
+                    <div class="form-text">{{ tarifAktif.catatan }}</div>
+                  </div>
+
+                  <div v-if="pakaiCustom" class="mb-3">
+                    <label for="tarifCustom" class="form-label">Tarif (%)</label>
+                    <input
+                      id="tarifCustom"
+                      v-model="tarifCustom"
+                      type="number"
+                      step="any"
+                      min="0"
+                      class="form-control"
+                      name="tarifCustom"
+                      placeholder="0"
+                    />
+                  </div>
+
+                  <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-accent flex-fill">
+                      <i class="fas fa-check me-1"></i> Hitung
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-soft-secondary flex-fill"
+                      @click="resetForm"
+                    >
+                      <i class="fas fa-rotate-left me-1"></i> Reset
+                    </button>
+                  </div>
+                </form>
               </div>
 
-              <div class="mb-3">
-                <label for="harga" class="form-label">{{ modeAktif.field }}</label>
-                <input
-                  id="harga"
-                  v-model="harga"
-                  type="number"
-                  step="any"
-                  min="0"
-                  class="form-control"
-                  name="harga"
-                  placeholder="0"
-                />
-              </div>
+              <!-- KOLOM KANAN: Hasil -->
+              <div class="col-lg-6">
+                <div v-if="hasil" class="h-100">
+                  <div class="border rounded p-3 text-center mb-3">
+                    <div class="small text-muted mb-1">Total</div>
+                    <div class="h3 fw-bold mb-0" style="overflow-wrap: anywhere;">
+                      {{ formatRupiah(hasil.total) }}
+                    </div>
+                  </div>
 
-              <div class="mb-3">
-                <label for="tarif" class="form-label">Tarif PPN</label>
-                <select id="tarif" v-model="tarifKey" class="form-select" name="tarif">
-                  <option v-for="t in tarifOptions" :key="t.key" :value="t.key">
-                    {{ t.label }}
-                  </option>
-                </select>
-              </div>
+                  <div class="row row-cols-2 g-2 mb-3">
+                    <div class="col">
+                      <div class="border rounded p-3 text-center h-100">
+                        <div class="small text-muted mb-1">Harga sebelum PPN</div>
+                        <div class="h6 fw-bold mb-0" style="overflow-wrap: anywhere;">
+                          {{ formatRupiah(hasil.dpp) }}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <div class="border rounded p-3 text-center h-100">
+                        <div class="small text-muted mb-1">PPN ({{ hasil.tarif }}%)</div>
+                        <div class="h6 fw-bold mb-0" style="overflow-wrap: anywhere;">
+                          {{ formatRupiah(hasil.ppn) }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
 
-              <div v-if="pakaiCustom" class="mb-3">
-                <label for="tarifCustom" class="form-label">Tarif (%)</label>
-                <input
-                  id="tarifCustom"
-                  v-model="tarifCustom"
-                  type="number"
-                  step="any"
-                  min="0"
-                  class="form-control"
-                  name="tarifCustom"
-                  placeholder="0"
-                />
-              </div>
+                  <div class="form-text mb-3">
+                    Nilai dibulatkan ke rupiah terdekat. Untuk faktur pajak resmi, tetap ikuti
+                    perhitungan dari sistem pajak Anda.
+                  </div>
 
-              <div class="d-grid mb-4">
-                <button type="submit" class="btn btn btn-accent">Hitung</button>
-              </div>
+                  <div class="d-grid">
+                    <button type="button" class="btn btn-soft-secondary" @click="salinTotal">
+                      <i class="fas fa-copy me-1"></i> Salin total
+                    </button>
+                  </div>
+                </div>
 
-              <div class="mb-4">
-                <label class="form-label">Rincian</label>
-                <ul class="list-group">
-                  <li class="list-group-item d-flex justify-content-between">
-                    <span>Harga sebelum PPN</span>
-                    <span>{{ hasil ? formatRupiah(hasil.dpp) : '-' }}</span>
-                  </li>
-                  <li class="list-group-item d-flex justify-content-between">
-                    <span>PPN</span>
-                    <span>{{ hasil ? formatRupiah(hasil.ppn) : '-' }}</span>
-                  </li>
-                  <li
-                    class="list-group-item d-flex justify-content-between fw-bold"
-                    style="background-color: var(--bg-surface);"
-                  >
-                    <span>Total</span>
-                    <span>{{ hasil ? formatRupiah(hasil.total) : '-' }}</span>
-                  </li>
-                </ul>
-                <div class="form-text">
-                  Nilai dibulatkan ke rupiah terdekat. Untuk faktur pajak resmi, tetap ikuti
-                  perhitungan dari sistem pajak Anda.
+                <div v-else class="text-center text-muted py-5 h-100 d-flex flex-column justify-content-center">
+                  <i class="fas fa-receipt fa-2x mb-3 mx-auto"></i>
+                  <p class="mb-0">Hasil perhitungan akan muncul di sini.</p>
                 </div>
               </div>
-
-              <div class="row row-cols-2 g-2">
-                <div class="col">
-                  <button
-                    type="button"
-                    class="btn btn-soft-secondary w-100"
-                    :disabled="!hasil"
-                    @click="salinTotal"
-                  >
-                    <i class="fas fa-copy me-1"></i> Salin total
-                  </button>
-                </div>
-                <div class="col">
-                  <button
-                    type="button"
-                    class="btn btn-soft-secondary w-100"
-                    @click="resetForm"
-                  >
-                    <i class="fas fa-rotate-left me-1"></i> Reset
-                  </button>
-                </div>
-              </div>
-            </form>
+            </div>
           </div>
         </div>
       </div>

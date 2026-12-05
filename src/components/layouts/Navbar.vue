@@ -8,13 +8,15 @@ const isMenuOpen = ref(false)
 
 const isSettingsPage = computed(() => route.path === '/settings')
 const showBackBtn = computed(
-  () => route.path.startsWith('/tools/') || isSettingsPage.value
+  () => isSettingsPage.value
 )
 // exact: true = hanya aktif jika path sama persis (wajib untuk "/" agar tidak aktif di semua halaman)
 const navLinks = [
   { to: '/', label: 'Beranda', exact: true },
   { to: '/tools', label: 'Alat' },
-  { to: '/service', label: 'Layanan' }
+  { to: '/about', label: 'Tentang'},
+  { to: '/service', label: 'Layanan' },
+  { to: '/contact', label: 'Kontak' }
 ]
 
 function isActive(link) {
