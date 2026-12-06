@@ -1375,3 +1375,294 @@ html.reduce-motion *::after {
     transition-delay: 0ms !important;
     scroll-behavior: auto !important;
 }
+
+
+/* ---------- Panel: desktop (pencarian + jumlah di atas, tombol kategori di bawah) ---------- */
+
+.tool-filter-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'search meta' 'chips chips';
+    gap: 0.85rem 1rem;
+    align-items: center;
+}
+
+
+/* ---------- Pencarian ---------- */
+
+.tool-search-wrap {
+    grid-area: search;
+    position: relative;
+    min-width: 0;
+}
+
+.tool-search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted, #64748b);
+    pointer-events: none;
+}
+
+.tool-search-input {
+    width: 100%;
+    height: 46px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 12px;
+    padding: 0.65rem 2.75rem 0.65rem 2.75rem;
+    background: var(--bg-surface, #fff);
+    color: var(--primary-color, #0f172a);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tool-search-input::placeholder {
+    color: var(--text-muted, #64748b);
+    opacity: 0.8;
+}
+
+.tool-search-input:focus {
+    border-color: var(--accent-color, #10b981);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+
+/* Sembunyikan tombol hapus bawaan browser, diganti tombol sendiri yang konsisten */
+
+.tool-search-input::-webkit-search-cancel-button,
+.tool-search-input::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+}
+
+.tool-search-clear {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-muted, #64748b);
+}
+
+.tool-search-clear:hover {
+    background: rgba(100, 116, 139, 0.15);
+}
+
+.tool-search-clear:focus-visible {
+    outline: 2px solid rgba(16, 185, 129, 0.35);
+}
+
+
+/* ---------- Jumlah hasil + reset ---------- */
+
+.tool-filter-meta {
+    grid-area: meta;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    white-space: nowrap;
+}
+
+.tool-result-count {
+    color: var(--text-muted, #64748b);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.tool-reset-link {
+    border: 0;
+    background: transparent;
+    padding: 0.25rem 0.1rem;
+    color: var(--accent-hover, #059669);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.tool-reset-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ---------- Wrapper & Tombol Chevron Kategori (Desktop & Mobile) ---------- */
+
+.category-filter-wrapper {
+    grid-area: chips;
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.category-filter {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    width: 100%;
+    overflow-x: auto;
+    padding: 0.15rem 0.1rem;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.category-filter::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* Efek fade-out dinamis saat masih ada item di kiri/kanan */
+
+.category-filter-wrapper.has-left .category-filter {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 2.5rem);
+    mask-image: linear-gradient(to right, transparent 0, #000 2.5rem);
+}
+
+.category-filter-wrapper.has-right .category-filter {
+    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 2.5rem);
+    mask-image: linear-gradient(to left, transparent 0, #000 2.5rem);
+}
+
+.category-filter-wrapper.has-left.has-right .category-filter {
+    -webkit-mask-image: linear-gradient( to right, transparent 0, #000 2.5rem, #000 calc(100% - 2.5rem), transparent 100%);
+    mask-image: linear-gradient( to right, transparent 0, #000 2.5rem, #000 calc(100% - 2.5rem), transparent 100%);
+}
+
+.category-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 50%;
+    background: var(--bg-surface, #fff);
+    color: var(--primary-color, #0f172a);
+    font-size: 0.78rem;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+    transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.category-nav-btn:hover {
+    border-color: var(--accent-color, #10b981);
+    color: var(--accent-hover, #059669);
+}
+
+.category-nav-btn:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.category-nav-btn:focus-visible {
+    outline: 2px solid rgba(16, 185, 129, 0.35);
+    outline-offset: 2px;
+}
+
+.category-nav-prev {
+    left: 0;
+}
+
+.category-nav-next {
+    right: 0;
+}
+
+
+/* ---------- Tombol Kategori ---------- */
+
+.category-filter-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex: 0 0 auto;
+    min-height: 40px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 999px;
+    padding: 0.4rem 0.6rem 0.4rem 0.9rem;
+    background: var(--bg-surface, #fff);
+    color: var(--text-muted, #64748b);
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.category-filter-button:hover:not(:disabled):not(.active) {
+    border-color: var(--accent-color, #10b981);
+    color: var(--accent-hover, #059669);
+}
+
+.category-filter-button.active {
+    border-color: var(--accent-color, #10b981);
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--accent-hover, #059669);
+}
+
+.category-filter-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.category-filter-button:focus-visible {
+    outline: 2px solid rgba(16, 185, 129, 0.35);
+    outline-offset: 2px;
+}
+
+.category-filter-count {
+    min-width: 1.5rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: rgba(100, 116, 139, 0.16);
+    font-size: 0.72rem;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.category-filter-button.active .category-filter-count {
+    background: rgba(16, 185, 129, 0.22);
+}
+
+
+/* ---------- Keadaan kosong ---------- */
+
+.tool-empty-icon {
+    display: inline-flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--bg-surface, #f8fafc);
+    color: var(--text-muted, #64748b);
+}
+
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 575.98px) {
+    .tool-filter-panel {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: 'search' 'chips' 'meta';
+        gap: 0.75rem;
+    }
+    .category-filter-button {
+        min-height: 44px;
+    }
+    .category-nav-btn {
+        width: 32px;
+        height: 32px;
+    }
+    .tool-filter-meta {
+        justify-content: space-between;
+    }
+}
